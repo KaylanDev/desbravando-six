@@ -1,0 +1,107 @@
+{
+  "hoteis": {
+    "nome": "Hotéis",
+    "icone": "🏨",
+    "cor": "#e0457b",
+    "grupo": "Onde ficar",
+    "aba": "mapa"
+  },
+  "moradias": {
+    "nome": "Moradias",
+    "icone": "🏠",
+    "cor": "#b8722a",
+    "grupo": "Onde ficar",
+    "aba": "mapa"
+  },
+  "comercio": {
+    "nome": "Comércio",
+    "icone": "🛍️",
+    "cor": "#b05ce0",
+    "grupo": "Compras e comida",
+    "aba": "mapa"
+  },
+  "comida": {
+    "nome": "Comida e bebida",
+    "icone": "🍔",
+    "cor": "#e2611f",
+    "grupo": "Compras e comida",
+    "aba": "mapa"
+  },
+  "lazer": {
+    "nome": "Lazer e esporte",
+    "icone": "🎡",
+    "cor": "#c946c9",
+    "grupo": "Diversão",
+    "aba": "mapa"
+  },
+  "marcos": {
+    "nome": "Marcos",
+    "icone": "📍",
+    "cor": "#a87a0a",
+    "grupo": "Diversão",
+    "aba": "mapa"
+  },
+  "transporte": {
+    "nome": "Transporte",
+    "icone": "🚌",
+    "cor": "#3d7fd9",
+    "grupo": "Cidade",
+    "aba": "mapa"
+  },
+  "oficinas": {
+    "nome": "Veículos e oficinas",
+    "icone": "🔧",
+    "cor": "#2f9a8f",
+    "grupo": "Cidade",
+    "aba": "mapa"
+  },
+  "governo": {
+    "nome": "Governo e serviços",
+    "icone": "🏛️",
+    "cor": "#6a6fd6",
+    "grupo": "Cidade",
+    "aba": "mapa"
+  },
+  "industria": {
+    "nome": "Indústria",
+    "icone": "🏭",
+    "cor": "#7f8c99",
+    "grupo": "Cidade",
+    "aba": "mapa"
+  },
+  "natureza": {
+    "nome": "Natureza",
+    "icone": "🌴",
+    "cor": "#3a9a4a",
+    "grupo": "Natureza",
+    "aba": "mapa"
+  },
+  "outros": {
+    "nome": "Outros locais",
+    "icone": "❔",
+    "cor": "#8c7aa8",
+    "grupo": "Outros",
+    "aba": "mapa"
+  },
+  "veic-aereos": {
+    "nome": "Aeronaves",
+    "icone": "🎈",
+    "cor": "#3d7fd9",
+    "grupo": "Veículos únicos",
+    "aba": "veiculos"
+  },
+  "ee-referencias": {
+    "nome": "Referências",
+    "icone": "🎬",
+    "cor": "#e0457b",
+    "grupo": "Referências",
+    "aba": "easter-eggs"
+  },
+  "ee-curiosidades": {
+    "nome": "Curiosidades",
+    "icone": "🥚",
+    "cor": "#a87a0a",
+    "grupo": "Curiosidades",
+    "aba": "easter-eggs"
+  }
+}

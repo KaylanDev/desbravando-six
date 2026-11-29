@@ -1,0 +1,14 @@
+{
+  "name": "desbravando-six",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tiles": "node tools/make-tiles.mjs",
+    "data": "node tools/build-data.mjs",
+    "calibrar": "node tools/calibrate.mjs",
+    "dev": "npx serve public"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.3"
+  }
+}

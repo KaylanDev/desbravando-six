@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Desbravando Six: mapa de Leonida (GTA 6)</title>
+  <meta name="description" content="Mapa interativo de Leonida (GTA 6) em português: marcos, bairros e regiões, com marcação do que você já encontrou. Feito por fãs, gratuito e sem login.">
+  <meta name="theme-color" content="#12061c">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- evita o flash do tema escuro para quem salvou o claro -->
+  <script>try{if(localStorage.getItem('ds:tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=" crossorigin="">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="mapa" aria-label="Mapa de Leonida"></div>
+
+  <aside id="painel" aria-label="Painel do mapa">
+    <button id="gaveta" type="button" aria-expanded="true" aria-controls="painel-corpo" aria-label="Recolher painel"></button>
+
+    <header class="banner">
+      <img src="img/logo.svg" alt="" width="44" height="44">
+      <div>
+        <h1>Desbravando <span>Six</span></h1>
+        <p>Mapa de Leonida</p>
+      </div>
+    </header>
+
+    <div id="abas" role="tablist" aria-label="Seções">
+      <button type="button" role="tab" data-aba="mapa" aria-selected="true" aria-controls="ferramentas">Mapa</button>
+      <button type="button" role="tab" data-aba="veiculos" aria-selected="false" aria-controls="ferramentas">Veículos</button>
+      <button type="button" role="tab" data-aba="easter-eggs" aria-selected="false" aria-controls="ferramentas">Easter eggs</button>
+      <button type="button" role="tab" data-aba="sobre" aria-selected="false" aria-controls="sobre">Sobre</button>
+    </div>
+
+    <div id="painel-corpo" class="painel-corpo">
+      <section id="ferramentas" role="tabpanel" aria-label="Locais">
+        <div class="mascote">
+          <img src="img/mascote.svg" alt="" width="56" height="56">
+          <p id="fala" aria-live="polite">Bora desbravar Leonida? Carregando os locais…</p>
+        </div>
+
+        <label class="rotulo" for="busca">Buscar local</label>
+        <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Ex.: farol, aeroporto, Vice City">
+
+        <fieldset class="segmentado">
+          <legend class="so-leitor">Mostrar</legend>
+          <label><input type="radio" name="filtro" value="todos" checked><span>Todos</span></label>
+          <label><input type="radio" name="filtro" value="achados"><span>Achados</span></label>
+          <label><input type="radio" name="filtro" value="faltam"><span>Faltam</span></label>
+        </fieldset>
+
+        <div class="linha-acoes">
+          <label class="caixa"><input id="spoilers" type="checkbox"> Spoilers</label>
+          <span class="grupo-botoes" role="group" aria-label="Categorias">
+            <button id="grupos-tudo" type="button" class="btn-mini">Tudo</button>
+            <button id="grupos-nada" type="button" class="btn-mini">Nada</button>
+          </span>
+          <button id="limpar" type="button" class="btn-mini perigo">Limpar</button>
+        </div>
+
+        <!-- trocar pelo repositório real -->
+        <a id="sugerir" class="btn-principal" href="https://github.com/KaylanDev/desbravando-six/issues/new" target="_blank" rel="noopener">＋ Sugerir local</a>
+
+        <details class="meus">
+          <summary>Meus marcadores</summary>
+          <ul id="meus-marcadores">
+            <li class="vazio">Nenhum marcador ainda. Toque em “Novo marcador” e depois no ponto do mapa que quer guardar.</li>
+          </ul>
+          <button id="novo-marcador" type="button" class="btn-principal">＋ Novo marcador</button>
+          <div class="backup">
+            <button id="exportar" type="button" class="btn-mini" title="Salvar achados e marcadores num arquivo">Exportar JSON</button>
+            <label class="btn-mini">Importar JSON<input id="importar" class="so-leitor" type="file" accept=".json,application/json"></label>
+          </div>
+        </details>
+
+        <div id="chips" role="group" aria-label="Categorias"></div>
+
+        <div id="lista">
+          <div class="vazio">
+            <p><strong>Nada por aqui.</strong> Tente outra busca, mude o filtro ou ligue mais categorias.</p>
+            <p>Sabe de um local que falta? <a href="https://github.com/KaylanDev/desbravando-six/issues/new" target="_blank" rel="noopener">Conte no GitHub</a> e mande a fonte junto.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" role="tabpanel" aria-label="Sobre" hidden>
+        <h2>O que é</h2>
+        <p>O Desbravando Six é um mapa interativo de Leonida, o estado onde se passa GTA 6, feito por fãs e em português. Marque o que você já encontrou: o progresso fica salvo só neste navegador, sem login e sem cadastro.</p>
+
+        <h2>Como contribuir</h2>
+        <p>Achou um local que falta ou um erro? <a href="https://github.com/KaylanDev/desbravando-six/issues/new" target="_blank" rel="noopener">Abra uma issue no GitHub</a> com o nome do lugar, onde ele fica e a fonte (trailer, captura de tela ou notícia). Item sem fonte não entra no mapa.</p>
+
+        <h2>Créditos</h2>
+        <ul class="creditos-lista">
+          <li>GTA VI Landmarks Data (CC BY 4.0) — <a href="https://map.gtadb.org" target="_blank" rel="noopener">https://map.gtadb.org</a></li>
+          <li>Imagem de satélite: gtadb.org (CC BY 4.0), fatiada em tiles pelo Desbravando Six</li>
+          <li>Mapa com <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> e Leaflet.markercluster.</li>
+        </ul>
+        <p class="aviso">Não afiliado à Rockstar Games.</p>
+      </section>
+    </div>
+
+    <footer class="rodape">
+      <p id="progresso">0 achados · 0 itens · 0 no mapa</p>
+      <p class="creditos">GTA VI Landmarks Data (CC BY 4.0) — <a href="https://map.gtadb.org" target="_blank" rel="noopener">https://map.gtadb.org</a> · Imagem de satélite: gtadb.org (CC BY 4.0), fatiada em tiles pelo Desbravando Six · Não afiliado à Rockstar Games.</p>
+    </footer>
+  </aside>
+
+  <button id="tema" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

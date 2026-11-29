@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mascote explorador">
+  <g stroke="#2a0838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- rosto -->
+    <circle cx="32" cy="39" r="14" fill="#ffd9b8"/>
+    <!-- chapéu de explorador: copa, faixa e aba -->
+    <path d="M19 28c0-14 26-14 26 0z" fill="#ffb35c"/>
+    <path d="M19.6 24.5h24.8" stroke="#ff4fa3" stroke-width="3.5"/>
+    <ellipse cx="32" cy="28.5" rx="22" ry="4.5" fill="#ffb35c"/>
+    <!-- olhos e sorriso -->
+    <circle cx="26.5" cy="39" r="1.6" fill="#2a0838" stroke="none"/>
+    <circle cx="37.5" cy="39" r="1.6" fill="#2a0838" stroke="none"/>
+    <path d="M27 45.5q5 4 10 0" fill="none"/>
+  </g>
+  <circle cx="23" cy="44" r="2.2" fill="#ff4fa3" opacity=".35"/>
+  <circle cx="41" cy="44" r="2.2" fill="#ff4fa3" opacity=".35"/>
+</svg>

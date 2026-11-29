@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Desbravando Six">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a4bff"/>
+      <stop offset="1" stop-color="#ff4fa3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <!-- um "6": haste curva que desce até o anel -->
+  <path d="M43 12.5C31 11 20.5 21 20 39" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="32" cy="40" r="12" fill="none" stroke="#fff" stroke-width="6.5"/>
+  <!-- agulha de bússola dentro do anel -->
+  <path d="M32 32.5 35 40h-6z" fill="#ffd24a"/>
+  <path d="M29 40h6l-3 7.5z" fill="#fff" opacity=".75"/>
+  <circle cx="32" cy="40" r="1.4" fill="#2a0838"/>
+</svg>
